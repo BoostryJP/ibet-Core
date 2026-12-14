@@ -23,6 +23,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"strconv"
 	"strings"
@@ -486,7 +487,7 @@ func NewMsgFilters(filterParam string) (MsgFilters, error) {
 				continue
 			}
 			n, err := strconv.ParseUint(code, 10, 64)
-			if err != nil {
+			if err != nil || n > math.MaxInt64 {
 				return nil, fmt.Errorf("invalid message code: %s", code)
 			}
 			filters[MsgFilter{Proto: proto, Code: int64(n)}] = struct{}{}

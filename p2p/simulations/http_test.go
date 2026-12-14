@@ -20,10 +20,12 @@ import (
 	"context"
 	"flag"
 	"fmt"
+	"math"
 	"math/rand"
 	"net/http/httptest"
 	"os"
 	"reflect"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -840,7 +842,23 @@ func TestMsgFilterPassSingle(t *testing.T) {
 	})
 }
 
-// TestMsgFilterPassSingle tests streaming message events using an invalid
+func TestMsgFilterCodeRange(t *testing.T) {
+	maxCode := strconv.FormatUint(math.MaxInt64, 10)
+	filters, err := NewMsgFilters("test:" + maxCode)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !filters.Match(&Msg{Protocol: "test", Code: math.MaxInt64}) {
+		t.Fatalf("filter did not match code %s", maxCode)
+	}
+
+	outOfRange := strconv.FormatUint(uint64(math.MaxInt64)+1, 10)
+	if _, err := NewMsgFilters("test:" + outOfRange); err == nil {
+		t.Fatalf("accepted out-of-range code %s", outOfRange)
+	}
+}
+
+// TestMsgFilterFailBadParams tests streaming message events using an invalid
 // filter
 func TestMsgFilterFailBadParams(t *testing.T) {
 	// start the server

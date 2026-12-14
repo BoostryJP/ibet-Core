@@ -855,8 +855,8 @@ func testExternalUI(api *core.SignerAPI) {
 		return resp.Text
 	}
 	expectResponse := func(testcase, question, expect string) {
-		if got := queryUser(question); got != expect {
-			addErr(fmt.Sprintf("%s: got %v, expected %v", testcase, got, expect))
+		if queryUser(question) != expect {
+			addErr(fmt.Sprintf("%s: unexpected response, expected %q", testcase, expect))
 		}
 	}
 	expectApprove := func(testcase string, err error) {

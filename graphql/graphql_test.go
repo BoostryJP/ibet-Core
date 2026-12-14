@@ -127,17 +127,17 @@ func TestGraphQLBlockSerialization(t *testing.T) {
 		},
 		{
 			body: `{"query": "{block(number:\"0xbad\"){number,gasUsed,gasLimit}}","variables": null}`,
-			want: `{"errors":[{"message":"strconv.ParseInt: parsing \"0xbad\": invalid syntax"}],"data":{}}`,
+			want: `{"errors":[{"message":"\"number\" of type \"Long\": strconv.ParseInt: parsing \"0xbad\": invalid syntax"}],"data":{}}`,
 			code: 400,
 		},
 		{ // hex strings are currently not supported. If that's added to the spec, this test will need to change
 			body: `{"query": "{block(number:\"0x0\"){number,gasUsed,gasLimit}}","variables": null}`,
-			want: `{"errors":[{"message":"strconv.ParseInt: parsing \"0x0\": invalid syntax"}],"data":{}}`,
+			want: `{"errors":[{"message":"\"number\" of type \"Long\": strconv.ParseInt: parsing \"0x0\": invalid syntax"}],"data":{}}`,
 			code: 400,
 		},
 		{
 			body: `{"query": "{block(number:\"a\"){number,gasUsed,gasLimit}}","variables": null}`,
-			want: `{"errors":[{"message":"strconv.ParseInt: parsing \"a\": invalid syntax"}],"data":{}}`,
+			want: `{"errors":[{"message":"\"number\" of type \"Long\": strconv.ParseInt: parsing \"a\": invalid syntax"}],"data":{}}`,
 			code: 400,
 		},
 		{

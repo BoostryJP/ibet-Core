@@ -21,22 +21,22 @@ import (
 	"net"
 	"testing"
 
-	stunV2 "github.com/pion/stun/v2"
-	"github.com/pion/stun/v2/stuntest"
+	stunV3 "github.com/pion/stun/v3"
+	"github.com/pion/stun/v3/stuntest"
 	"github.com/stretchr/testify/assert"
 )
 
 func TestNatStun(t *testing.T) {
 	mappedIP := net.ParseIP("203.0.113.10").To4()
 	serverAddr, closeServer, err := stuntest.NewUDPServer(t, "udp4", 2048, func(req []byte) ([]byte, error) {
-		reqMsg := new(stunV2.Message)
-		if err := stunV2.Decode(req, reqMsg); err != nil {
+		reqMsg := new(stunV3.Message)
+		if err := stunV3.Decode(req, reqMsg); err != nil {
 			return nil, err
 		}
-		if reqMsg.Type != stunV2.BindingRequest {
+		if reqMsg.Type != stunV3.BindingRequest {
 			return nil, fmt.Errorf("unexpected STUN message type: %v", reqMsg.Type)
 		}
-		resp, err := stunV2.Build(reqMsg, stunV2.BindingSuccess, &stunV2.XORMappedAddress{
+		resp, err := stunV3.Build(reqMsg, stunV3.BindingSuccess, &stunV3.XORMappedAddress{
 			IP:   mappedIP,
 			Port: 54321,
 		})

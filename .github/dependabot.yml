@@ -13,6 +13,8 @@ updates:
     ignore:
       # ibet-Core relies on the forked etcd replacement pinned in go.mod.
       - dependency-name: "github.com/coreos/etcd"
+    cooldown:
+      default-days: 14
     groups:
       all-dependencies:
         patterns:
@@ -28,6 +30,8 @@ updates:
     commit-message:
       prefix: "chore(ci)"
       include: "scope"
+    cooldown:
+      default-days: 14
     groups:
       all-dependencies:
         patterns:

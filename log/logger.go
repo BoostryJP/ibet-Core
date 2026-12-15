@@ -2,7 +2,9 @@ package log
 
 import (
 	"fmt"
+	"math"
 	"os"
+	"slices"
 	"time"
 
 	"github.com/go-stack/stack"
@@ -153,10 +155,10 @@ func (l *logger) New(ctx ...interface{}) Logger {
 }
 
 func newContext(prefix []interface{}, suffix []interface{}) []interface{} {
-	normalizedSuffix := normalize(suffix)
-	newCtx := make([]interface{}, len(prefix)+len(normalizedSuffix))
-	n := copy(newCtx, prefix)
-	copy(newCtx[n:], normalizedSuffix)
+	newCtx := slices.Concat(prefix, normalize(suffix))
+	if newCtx == nil {
+		return []interface{}{}
+	}
 	return newCtx
 }
 
@@ -232,6 +234,9 @@ type Lazy struct {
 type Ctx map[string]interface{}
 
 func (c Ctx) toArray() []interface{} {
+	if len(c) > math.MaxInt/2 {
+		panic("log context has too many entries")
+	}
 	arr := make([]interface{}, len(c)*2)
 
 	i := 0
